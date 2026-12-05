@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نویسنده‌ی سامین</title>
+<style>
+:root{
+  --bg:#f4f5f8; --card:#fff; --ink:#1c2230; --muted:#687083; --line:#e2e5eb; --soft:#f0f2f6;
+  --accent:#2f5bd3; --accent-ink:#fff; --ok:#13795b; --warn:#a76300; --err:#bf3a2b;
+  --radius:10px; --shadow:0 1px 2px rgba(20,30,50,.06),0 4px 14px rgba(20,30,50,.05);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:15px/1.75 Vazirmatn,"Segoe UI",Tahoma,"Noto Sans Arabic","Geeza Pro",sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+textarea,input[type=text],input[type=number],input[type=password],select{
+  width:100%;border:1px solid var(--line);border-radius:8px;background:#fff;padding:7px 10px;outline:none}
+textarea:focus,input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(47,91,211,.12)}
+textarea{resize:vertical;min-height:70px}
+label{display:block;font-weight:600;margin:0 0 4px}
+.hint{color:var(--muted);font-size:13px;margin:3px 0 0}
+a{color:var(--accent)}
+.btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 14px;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--soft)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{filter:brightness(1.07)}
+.btn.danger{color:var(--err)}
+.btn.small{padding:3px 10px;font-size:13px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.grow{flex:1}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+.muted{color:var(--muted)}
+.mono{font-family:ui-monospace,Consolas,monospace;font-size:13px;direction:ltr;unicode-bidi:isolate}
+.ltr{direction:ltr;text-align:left}
+
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:14px;padding:8px 16px;height:58px}
+.brand{font-weight:800;font-size:17px;white-space:nowrap}
+.brand small{font-weight:400;color:var(--muted);font-size:12px;margin-inline-start:4px}
+nav.steps{display:flex;gap:4px;flex:1;justify-content:center}
+nav.steps button{border:0;background:transparent;padding:6px 12px;border-radius:999px;cursor:pointer;color:var(--muted)}
+nav.steps button.on{background:var(--accent);color:#fff}
+nav.steps button .n{display:inline-block;width:20px;height:20px;line-height:20px;border-radius:50%;
+  background:var(--soft);color:var(--ink);font-size:12px;text-align:center;margin-inline-end:6px}
+nav.steps button.on .n{background:rgba(255,255,255,.25);color:#fff}
+.badge{font-size:12.5px;border-radius:999px;padding:3px 10px;background:var(--soft);cursor:pointer;white-space:nowrap}
+.badge.ok{background:#e4f4ee;color:var(--ok)} .badge.warn{background:#fff3df;color:var(--warn)} .badge.err{background:#fde8e6;color:var(--err)}
+.menu{position:relative}
+.menu-list{position:absolute;inset-inline-end:0;top:110%;background:#fff;border:1px solid var(--line);border-radius:10px;
+  box-shadow:var(--shadow);min-width:210px;padding:6px;display:none;z-index:30}
+.menu.open .menu-list{display:block}
+.menu-list button{display:block;width:100%;text-align:start;border:0;background:none;padding:7px 10px;border-radius:7px;cursor:pointer}
+.menu-list button:hover{background:var(--soft)}
+
+main{padding:18px;max-width:1500px;margin:0 auto}
+.narrow{max-width:900px;margin:0 auto}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}
+.grid2 .full{grid-column:1/-1}
+h2.step-title{margin:0 0 4px;font-size:20px}
+.step-lead{color:var(--muted);margin:0 0 16px}
+.actions{display:flex;gap:8px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+
+table.secs{width:100%;border-collapse:collapse;margin-top:10px}
+table.secs th{font-size:13px;color:var(--muted);text-align:start;font-weight:600;padding:6px}
+table.secs td{border-top:1px solid var(--line);padding:6px;vertical-align:top}
+table.secs td.n{width:34px;color:var(--muted);padding-top:12px}
+table.secs select{min-width:120px}
+table.secs input[type=number]{width:80px}
+table.secs textarea{min-height:38px;font-size:13.5px}
+.lvl-3 .head-in{margin-inline-start:22px;width:calc(100% - 22px)}
+
+.write{display:grid;grid-template-columns:250px minmax(0,1fr) 340px;gap:14px;align-items:start}
+.side{position:sticky;top:76px;max-height:calc(100vh - 140px);overflow:auto;padding:10px}
+.sec-item{display:flex;gap:8px;align-items:flex-start;padding:7px 8px;border-radius:8px;cursor:pointer;font-size:14px}
+.sec-item:hover{background:var(--soft)}
+.sec-item.on{background:#e9efff}
+.sec-item.l3{padding-inline-start:22px;font-size:13.5px}
+.dot{width:9px;height:9px;border-radius:50%;background:#cfd4dd;margin-top:9px;flex:none}
+.dot.done{background:var(--ok)} .dot.review{background:var(--warn)} .dot.error{background:var(--err)}
+.dot.busy{background:var(--accent);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.sec-meta{font-size:12px;color:var(--muted)}
+.editor-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.editor-head h3{margin:0;font-size:18px}
+.pill{font-size:12px;background:var(--soft);border-radius:999px;padding:2px 9px;color:var(--muted)}
+textarea#secText{min-height:420px;font-size:15.5px;line-height:1.9}
+details.brief{margin:6px 0 10px;background:var(--soft);border-radius:8px;padding:6px 10px}
+details.brief summary{cursor:pointer;color:var(--muted);font-size:13.5px}
+.lint{margin-top:10px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:12.5px;border-radius:6px;padding:2px 8px;background:var(--soft)}
+.chip.err{background:#fde8e6;color:var(--err)} .chip.warn{background:#fff3df;color:var(--warn)} .chip.ok{background:#e4f4ee;color:var(--ok)}
+pre.report{font-family:inherit;white-space:pre-wrap;background:#fbfbfd;border:1px solid var(--line);border-radius:8px;padding:10px;font-size:13px;line-height:1.8;max-height:320px;overflow:auto}
+
+.chat{display:flex;flex-direction:column;height:calc(100vh - 140px);position:sticky;top:76px;padding:0;overflow:hidden}
+.chat-head{padding:10px 12px;border-bottom:1px solid var(--line);font-weight:700}
+.chat-log{flex:1;overflow:auto;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.msg{border-radius:10px;padding:7px 10px;font-size:14px;white-space:pre-wrap;word-wrap:break-word}
+.msg.user{background:#e9efff;align-self:flex-start;max-width:92%}
+.msg.assistant{background:var(--soft);align-self:flex-end;max-width:96%}
+.msg.note{background:#fff;border:1px dashed var(--line);color:var(--muted);font-size:13px;align-self:center}
+.msg .tools{margin-top:4px}
+.chat-input{border-top:1px solid var(--line);padding:10px 12px}
+.chat-input textarea{min-height:64px}
+
+.preview{line-height:2}
+.preview h1{font-size:26px} .preview h2{font-size:21px;margin-top:28px} .preview h3{font-size:17px}
+.preview table{border-collapse:collapse;margin:10px 0} .preview td,.preview th{border:1px solid var(--line);padding:4px 10px}
+.preview blockquote{border-inline-start:3px solid var(--line);margin:0;padding:0 12px;color:var(--muted)}
+mark.ph{background:#fff1c2;border-radius:4px;padding:0 3px}
+.edit-row{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:6px 0;font-size:14px}
+.edit-row del{color:var(--err)} .edit-row ins{color:var(--ok);text-decoration:none}
+
+.modal-back{position:fixed;inset:0;background:rgba(20,25,35,.38);display:flex;align-items:flex-start;justify-content:center;z-index:50;padding:40px 16px;overflow:auto}
+.modal{background:#fff;border-radius:12px;max-width:820px;width:100%;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.modal h3{margin:0 0 12px}
+.opt{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;cursor:pointer;display:flex;gap:10px;align-items:flex-start}
+.opt.on{border-color:var(--accent);background:#f3f6ff}
+.opt input{margin-top:6px}
+fieldset{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:12px 0}
+legend{font-weight:700;padding:0 6px}
+
+#statusbar{position:fixed;bottom:0;inset-inline:0;background:#1f2a44;color:#fff;padding:8px 16px;display:none;gap:12px;align-items:center;z-index:40}
+#statusbar.on{display:flex}
+#statusbar .btn{color:var(--ink)}
+#statusbar .spin{width:14px;height:14px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#toast{position:fixed;bottom:56px;left:50%;transform:translateX(-50%);z-index:60;display:flex;flex-direction:column;gap:6px;align-items:center}
+.toast{background:#1f2a44;color:#fff;border-radius:8px;padding:8px 14px;font-size:14px;max-width:640px;box-shadow:var(--shadow)}
+.toast.err{background:var(--err)} .toast.ok{background:var(--ok)}
+#gone{position:fixed;inset:0;background:rgba(244,245,248,.96);z-index:100;display:none;align-items:center;justify-content:center;text-align:center;padding:30px}
+#gone.on{display:flex}
+@media (max-width:1100px){.write{grid-template-columns:1fr}.side,.chat{position:static;max-height:none;height:auto}.chat-log{max-height:380px}.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">نویسنده‌ی سامین <small>__APP_VERSION__</small></div>
+  <nav class="steps" id="steps"></nav>
+  <span class="badge" id="usage" title="سهمیه‌ی اشتراک" style="display:none"></span>
+  <span class="badge" id="engineBadge" title="تنظیمات موتور نوشتن">…</span>
+  <button class="btn small" id="btnSettings">تنظیمات</button>
+  <div class="menu" id="menu">
+    <button class="btn small" id="btnMenu">پرونده ▾</button>
+    <div class="menu-list">
+      <button data-act="new">مقاله‌ی جدید</button>
+      <button data-act="export">ذخیره‌ی پروژه در فایل</button>
+      <button data-act="import">باز کردن پروژه از فایل</button>
+      <button data-act="lint">بازبین سبک برای هر متنی</button>
+      <button data-act="quit">خروج از برنامه</button>
+    </div>
+  </div>
+  <input type="file" id="fileIn" accept=".json,application/json" hidden>
+</header>
+<main id="view"></main>
+<div id="statusbar"><div class="spin"></div><div class="grow" id="statusText"></div><button class="btn small" id="btnStop">توقف</button></div>
+<div id="toast"></div>
+<div id="modalRoot"></div>
+<div id="gone"><div><h2>برنامه بسته شده است</h2><p class="muted">برای ادامه، فایل <span class="mono">samin_writer.py</span> را دوباره اجرا کن. کارهایت ذخیره شده‌اند.</p></div></div>
+
+<script>
+'use strict';
+const TOKEN = '__SAMIN_TOKEN__';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const faNum = x => String(x ?? '').replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+const uid = () => 's' + Math.random().toString(16).slice(2, 10);
+
+const TYPE_LABELS = {intro:'مقدمه', body:'بدنه', h3:'زیربخش (H3)', definition:'تعریف («… چیست؟»)', steps:'مراحل و آموزش',
+  list:'فهرست (N روش/ابزار)', comparison:'مقایسه', pros_cons:'مزایا و معایب', mistakes:'اشتباهات رایج',
+  faq:'سؤالات متداول', conclusion:'جمع‌بندی'};
+const BUDGETS = {intro:110, body:250, h3:150, definition:120, steps:220, list:200, comparison:250, pros_cons:220, mistakes:220, faq:280, conclusion:100};
+const STEPS = [['info','اطلاعات مقاله'],['outline','ساختار'],['write','نوشتن'],['final','خروجی نهایی']];
+const DEFAULT_SETTINGS = {engine:'claude_code', cc_path:'', cc_model:'', cc_effort:'', block_overage:true,
+  api_model:'claude-opus-5-5', api_effort:'', revise_rounds:2, warn_threshold:2};
+
+function newProject(){
+  return {v:1, article:{topic:'', language:'fa', locale:'en-GB', primary_keyword:'', secondary_keywords:'',
+    search_intent:'اطلاعاتی', audience:'', tone:'رسمی-روان', brand_voice:'', author_notes:'', sources:'',
+    internal_links:'', cta:''}, outline_text:'', sections:[], chat:[], final:{title:'', description:'', edits:[], lint:null}};
+}
+function loadSettings(){
+  try { return Object.assign({}, DEFAULT_SETTINGS, JSON.parse(localStorage.getItem('samin.settings') || '{}')); }
+  catch(e){ return Object.assign({}, DEFAULT_SETTINGS); }
+}
+function saveSettings(){ localStorage.setItem('samin.settings', JSON.stringify(settings)); renderBadges(); }
+
+let settings = loadSettings();
+let P = newProject();
+const ui = {step: localStorage.getItem('samin.step') || 'info', sel: 0, busy: false, ctrl: null, stopAll: false,
+  engines: null, usage: null, cost: 0, busyIdx: -1, gone: false};
+
+/* ---------------- server calls ---------------- */
+async function api(path, body){
+  let r;
+  try {
+    r = await fetch(path, {method:'POST', headers:{'Content-Type':'application/json','X-Samin-Token':TOKEN}, body: JSON.stringify(body || {})});
+  } catch(e){ serverGone(); throw new Error('ارتباط با برنامه قطع شد.'); }
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(data.error || ('خطا ' + r.status));
+  return data;
+}
+async function stream(path, body, onEvent){
+  const ctrl = new AbortController(); ui.ctrl = ctrl;
+  let r;
+  try {
+    r = await fetch(path, {method:'POST', signal: ctrl.signal, headers:{'Content-Type':'application/json','X-Samin-Token':TOKEN}, body: JSON.stringify(body || {})});
+  } catch(e){ if (e.name === 'AbortError') return {type:'cancelled'}; serverGone(); throw new Error('ارتباط با برنامه قطع شد.'); }
+  if (!r.ok){ const t = await r.text(); throw new Error(t || ('خطا ' + r.status)); }
+  const reader = r.body.getReader(), dec = new TextDecoder();
+  let buf = '', last = null;
+  const handle = line => {
+    if (!line.trim()) return;
+    const ev = JSON.parse(line);
+    if (ev.type === 'rate'){ ui.usage = ev.info; renderBadges(); }
+    else if (ev.type === 'cost' && ev.paid){ ui.cost += ev.usd || 0; }
+    else if (ev.type === 'status'){ setStatus(ev.message); }
+    if (['done','error','cancelled'].includes(ev.type)) last = ev;
+    onEvent(ev);
+  };
+  try {
+    for(;;){
+      const {done, value} = await reader.read();
+      if (done) break;
+      buf += dec.decode(value, {stream:true});
+      let i;
+      while ((i = buf.indexOf('\n')) >= 0){ handle(buf.slice(0, i)); buf = buf.slice(i + 1); }
+    }
+    handle(buf);
+  } catch(e){ if (e.name !== 'AbortError') throw e; return {type:'cancelled'}; }
+  finally { ui.ctrl = null; }
+  if (!last) throw new Error('جواب ناقص ماند.');
+  if (last.type === 'error') throw new Error(last.message);
+  return last;
+}
+function serverGone(){ if (!ui.gone){ ui.gone = true; $('#gone').classList.add('on'); } }
+
+let saveTimer = null;
+function save(){
+  P.updated = Date.now();
+  try { localStorage.setItem('samin.project', JSON.stringify(P)); } catch(e){}
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => api('/api/save', {project: P}).catch(() => {}), 900);
+}
+
+/* ---------------- small UI helpers ---------------- */
+function toast(msg, kind = '', ms = 4200){
+  const d = document.createElement('div'); d.className = 'toast ' + kind; d.textContent = msg;
+  const box = $('#toast'); box.appendChild(d); while (box.children.length > 3) box.firstChild.remove(); setTimeout(() => d.remove(), ms);
+}
+function setBusy(on, text = ''){
+  ui.busy = on; $('#statusbar').classList.toggle('on', on); setStatus(text);
+  applyBusy();
+}
+function applyBusy(){ $$('[data-needs-idle]').forEach(b => b.disabled = ui.busy); }
+function setStatus(t){ if (t) $('#statusText').textContent = t; }
+async function copy(text){
+  try { await navigator.clipboard.writeText(text); toast('کپی شد', 'ok', 1600); }
+  catch(e){ const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); toast('کپی شد', 'ok', 1600); }
+}
+function download(name, text, type = 'text/plain'){
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], {type: type + ';charset=utf-8'}));
+  a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+function slug(){ return ((P.article.topic || 'article').replace(/[^\w\u0600-\u06FF]+/g, '-').replace(/^-|-$/g, '').slice(0, 50)) || 'article'; }
+function getPath(obj, path){ return path.split('.').reduce((o, k) => (o || {})[k], obj); }
+function setPath(obj, path, val){ const ks = path.split('.'); const last = ks.pop(); ks.reduce((o, k) => o[k], obj)[last] = val; }
+function bind(root){
+  $$('[data-bind]', root).forEach(el => {
+    const v = getPath(P, el.dataset.bind); el.value = v ?? '';
+    el.addEventListener('input', () => { setPath(P, el.dataset.bind, el.value); save(); if (el.dataset.rerender) render(); });
+  });
+}
+function modal(html, onMount){
+  const root = $('#modalRoot');
+  root.innerHTML = `<div class="modal-back"><div class="modal">${html}</div></div>`;
+  const back = $('.modal-back', root);
+  back.addEventListener('mousedown', e => { if (e.target === back) closeModal(); });
+  if (onMount) onMount($('.modal', root));
+}
+function closeModal(){ $('#modalRoot').innerHTML = ''; }
+function secTitle(s){ return s.level === 0 ? 'مقدمه' : (s.heading || '(بدون تیتر)'); }
+function wordCount(t){ return (t || '').replace(/^#+\s.*$/mg, '').split(/\s+/).filter(Boolean).length; }
+function assemble(){
+  const parts = [];
+  if ((P.article.topic || '').trim()) parts.push('# ' + P.article.topic.trim());
+  P.sections.forEach(s => { if ((s.text || '').trim()) parts.push(s.text.trim()); });
+  return parts.join('\n\n') + '\n';
+}
+
+/* ---------------- markdown preview ---------------- */
+function inline(s){
+  s = esc(s);
+  s = s.replace(/\[(نیاز به داده|تجربه‌ی نویسنده|بررسی شود)([^\]]*)\]/g, '<mark class="ph">[$1$2]</mark>');
+  s = s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  s = s.replace(/(^|[^*])\*([^*\s][^*]*?)\*/g, '$1<em>$2</em>');
+  s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
+  s = s.replace(/\[([^\]]+)\]\(((?:https?:\/\/|\/)[^)\s]*)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+  return s;
+}
+function md2html(md){
+  const L = (md || '').replace(/\r/g, '').split('\n'); const out = []; let i = 0;
+  const isList = l => /^\s*([-*+•]|\d+[.)]|[۰-۹]+[.)])\s+/.test(l);
+  while (i < L.length){
+    const l = L[i];
+    if (!l.trim()){ i++; continue; }
+    let m = l.match(/^(#{1,6})\s+(.*)$/);
+    if (m){ const n = m[1].length; out.push(`<h${n}>${inline(m[2])}</h${n}>`); i++; continue; }
+    if (/^\s*\|/.test(l)){
+      const rows = []; while (i < L.length && /^\s*\|/.test(L[i])) rows.push(L[i++]);
+      const cells = r => r.trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim());
+      let html = '<table>'; rows.forEach((r, k) => {
+        if (/^\s*\|?\s*:?-{2,}/.test(r)) return;
+        const tag = k === 0 ? 'th' : 'td'; html += '<tr>' + cells(r).map(c => `<${tag}>${inline(c)}</${tag}>`).join('') + '</tr>';
+      }); out.push(html + '</table>'); continue;
+    }
+    if (/^>\s?/.test(l)){
+      const q = []; while (i < L.length && /^>\s?/.test(L[i])) q.push(L[i++].replace(/^>\s?/, ''));
+      out.push(`<blockquote>${inline(q.join(' '))}</blockquote>`); continue;
+    }
+    if (isList(l)){
+      const ordered = /^\s*(\d+|[۰-۹]+)[.)]/.test(l); const items = [];
+      while (i < L.length && (isList(L[i]) || (/^\s{2,}\S/.test(L[i]) && items.length))){
+        if (isList(L[i])) items.push(L[i].replace(/^\s*([-*+•]|\d+[.)]|[۰-۹]+[.)])\s+/, '')); else items[items.length - 1] += ' ' + L[i].trim();
+        i++;
+      }
+      const tag = ordered ? 'ol' : 'ul'; out.push(`<${tag}>` + items.map(x => `<li>${inline(x)}</li>`).join('') + `</${tag}>`); continue;
+    }
+    const para = [];
+    while (i < L.length && L[i].trim() && !/^(#{1,6})\s/.test(L[i]) && !isList(L[i]) && !/^\s*\|/.test(L[i]) && !/^>/.test(L[i])) para.push(L[i++].trim());
+    out.push(`<p>${inline(para.join(' '))}</p>`);
+  }
+  return out.join('\n');
+}
+
+/* ---------------- header ---------------- */
+function renderSteps(){
+  $('#steps').innerHTML = STEPS.map(([k, t], n) => `<button data-step="${k}" class="${ui.step === k ? 'on' : ''}"><span class="n">${faNum(n + 1)}</span>${t}</button>`).join('');
+  $$('#steps button').forEach(b => b.onclick = () => go(b.dataset.step));
+}
+function renderBadges(){
+  const b = $('#engineBadge'); const e = settings.engine; const cc = ui.engines && ui.engines.claude_code;
+  if (e === 'manual'){ b.className = 'badge'; b.textContent = 'حالت دستی (رایگان)'; }
+  else if (e === 'api'){ const ok = ui.engines && ui.engines.api && ui.engines.api.sdk; b.className = 'badge ' + (ok ? 'warn' : 'err'); b.textContent = ok ? 'کلید API (پولی)' : 'کلید API: بسته‌ی anthropic نصب نیست'; }
+  else if (!ui.engines){ b.className = 'badge'; b.textContent = 'Claude Code…'; }
+  else if (!cc.found){ b.className = 'badge err'; b.textContent = 'Claude Code پیدا نشد'; }
+  else if (cc.logged_in === false){ b.className = 'badge err'; b.textContent = 'Claude Code: وارد حساب نشده'; }
+  else if (cc.paid_auth){ b.className = 'badge warn'; b.textContent = 'Claude Code (با کلید API پولی)'; }
+  else { b.className = 'badge ok'; b.textContent = 'Claude Code با اشتراک خودت ✓'; }
+  const u = $('#usage'); const r = ui.usage;
+  if (r && r.five_hour != null && settings.engine === 'claude_code'){
+    u.style.display = ''; const p = r.five_hour;
+    u.className = 'badge ' + (r.overage ? 'err' : p >= 90 ? 'err' : p >= 70 ? 'warn' : 'ok');
+    u.textContent = `سهمیه‌ی ۵ ساعته: ${faNum(p)}٪` + (r.overage ? ' (اعتبار پولی!)' : '');
+    u.title = `مصرف ۷ روزه: ${faNum(r.seven_day ?? '?')}٪` + (r.five_hour_resets ? ` | تمدید ۵ ساعته: ${r.five_hour_resets}` : '');
+  } else if (settings.engine === 'api' && ui.cost > 0){
+    u.style.display = ''; u.className = 'badge warn'; u.textContent = `هزینه‌ی تقریبی این جلسه: $${ui.cost.toFixed(3)}`; u.title = '';
+  } else u.style.display = 'none';
+}
+function go(step){
+  if (step !== 'info' && !(P.article.topic || '').trim()){ toast('اول موضوع مقاله را بنویس.', 'err'); step = 'info'; }
+  if ((step === 'write' || step === 'final') && !P.sections.length){ toast('اول ساختار مقاله را بساز.', 'err'); step = 'outline'; }
+  ui.step = step; localStorage.setItem('samin.step', step); render(); window.scrollTo(0, 0);
+}
+function render(){
+  renderSteps(); renderBadges();
+  ({info: renderInfo, outline: renderOutline, write: renderWrite, final: renderFinal})[ui.step]();
+}
+
+/* ---------------- step 1: article info ---------------- */
+function renderInfo(){
+  const A = P.article;
+  $('#view').innerHTML = `<div class="narrow card">
+    <h2 class="step-title">اطلاعات مقاله</h2>
+    <p class="step-lead">هر چه این‌ها دقیق‌تر باشد، متن مشخص‌تر و انسانی‌تر می‌شود. فقط موضوع و کلمه کلیدی اجباری‌اند.</p>
+    <div class="grid2">
+      <div class="full"><label>موضوع و عنوان اصلی (H1) *</label><input type="text" data-bind="article.topic" placeholder="مثلاً: چطور سلامت باتری آیفون را بررسی کنیم"></div>
+      <div><label>زبان مقاله</label><select data-bind="article.language" data-rerender="1"><option value="fa">فارسی</option><option value="en">English</option></select></div>
+      ${A.language === 'en' ? `<div><label>نوع انگلیسی</label><select data-bind="article.locale"><option value="en-GB">بریتانیایی (en-GB)</option><option value="en-US">آمریکایی (en-US)</option></select></div>` : '<div></div>'}
+      <div><label>کلمه کلیدی اصلی *</label><input type="text" data-bind="article.primary_keyword"></div>
+      <div><label>کلمات و موجودیت‌های مرتبط</label><input type="text" data-bind="article.secondary_keywords" placeholder="با ویرگول جدا کن"></div>
+      <div><label>نیت جست‌وجو</label><select data-bind="article.search_intent">${['اطلاعاتی','آموزشی','مقایسه‌ای','تجاری','تراکنشی'].map(x => `<option>${x}</option>`).join('')}</select></div>
+      <div><label>لحن</label><select data-bind="article.tone"><option value="رسمی-روان">رسمی و روان (پیش‌فرض)</option><option value="صمیمی">صمیمی</option><option value="تخصصی">تخصصی</option></select></div>
+      <div class="full"><label>مخاطب</label><input type="text" data-bind="article.audience" placeholder="خواننده کیست، چقدر می‌داند و چه مشکلی دارد؟"></div>
+      <div class="full"><label>تجربه و داده‌ی خودت</label><textarea data-bind="article.author_notes" rows="5" placeholder="تجربه، عدد، مثال یا نظر واقعی خودت یا برند"></textarea>
+        <p class="hint">مهم‌ترین ورودی برای انسانی شدن متن. اگر خالی بماند، مدل تجربه‌ی ساختگی نمی‌نویسد و جایش [تجربه‌ی نویسنده: …] می‌گذارد.</p></div>
+      <div class="full"><label>منابع و آمارهای مجاز</label><textarea data-bind="article.sources" rows="4" placeholder="هر واقعیت در یک خط، با منبع و تاریخ. مثال: اپل عمر عادی باتری را ۱۰۰۰ سیکل می‌داند | support.apple.com | ۱۴۰۵/۰۹"></textarea>
+        <p class="hint">مدل فقط عددهایی را می‌آورد که اینجا یا در تجربه‌ی تو آمده باشد. برای بقیه [نیاز به داده: …] می‌گذارد.</p></div>
+      <div class="full"><label>لینک‌های داخلی</label><textarea data-bind="article.internal_links" rows="3" placeholder="هر خط: موضوع صفحه | آدرس"></textarea></div>
+      <div class="full"><label>صدای برند (اختیاری)</label><textarea data-bind="article.brand_voice" rows="3" placeholder="توضیح کوتاه، یا چند پاراگراف نمونه از نوشته‌های خودتان"></textarea></div>
+      <div class="full"><label>دعوت به اقدام (اختیاری)</label><input type="text" data-bind="article.cta" placeholder="مثلاً: مشاوره‌ی رایگان با تیم ما"></div>
+    </div>
+    <div class="actions"><button class="btn primary" id="toOutline">ادامه: ساختار مقاله</button></div>
+  </div>`;
+  bind($('#view'));
+  $('#toOutline').onclick = () => {
+    if (!(P.article.topic || '').trim() || !(P.article.primary_keyword || '').trim()){ toast('موضوع و کلمه کلیدی را بنویس.', 'err'); return; }
+    go('outline');
+  };
+}
+
+/* ---------------- step 2: outline ---------------- */
+function typeOptions(sel){ return Object.entries(TYPE_LABELS).map(([k, v]) => `<option value="${k}" ${k === sel ? 'selected' : ''}>${v}</option>`).join(''); }
+function hasChildren(i){ const s = P.sections; return s[i].level === 2 && i + 1 < s.length && s[i + 1].level === 3; }
+function renderOutline(){
+  const rows = P.sections.map((s, i) => `<tr class="lvl-${s.level}">
+      <td class="n">${faNum(i + 1)}</td>
+      <td><input type="text" class="head-in" data-i="${i}" data-f="heading" value="${esc(s.heading)}" ${s.level === 0 ? 'disabled placeholder="مقدمه (بدون تیتر)"' : ''}>
+          <textarea data-i="${i}" data-f="brief" rows="1" placeholder="این بخش چه چیزی را باید پوشش بدهد؟ (اختیاری)">${esc(s.brief)}</textarea></td>
+      <td><select data-i="${i}" data-f="level"><option value="0" ${s.level === 0 ? 'selected' : ''}>مقدمه</option><option value="2" ${s.level === 2 ? 'selected' : ''}>H2</option><option value="3" ${s.level === 3 ? 'selected' : ''}>H3</option></select></td>
+      <td><select data-i="${i}" data-f="type">${typeOptions(s.type)}</select></td>
+      <td><input type="number" min="40" max="1500" step="10" data-i="${i}" data-f="budget" value="${s.budget}"></td>
+      <td style="white-space:nowrap"><button class="btn small" data-mv="${i}" data-d="-1" title="بالا">▲</button> <button class="btn small" data-mv="${i}" data-d="1" title="پایین">▼</button> <button class="btn small danger" data-del="${i}" title="حذف">✕</button></td>
+    </tr>`).join('');
+  $('#view').innerHTML = `<div class="narrow" style="max-width:1100px">
+    <div class="card">
+      <h2 class="step-title">ساختار مقاله</h2>
+      <p class="step-lead">ساختار را اینجا بچسبان (هر H2 با <span class="mono">##</span> و هر H3 با <span class="mono">###</span>)، یا بگذار Claude پیشنهاد بدهد. اگر زیر یک تیتر خطی با <span class="mono">&gt;</span> بنویسی، توضیح همان بخش می‌شود. جست‌وجو در گوگل و تحلیل رقبا بعداً به این مرحله اضافه می‌شود.</p>
+      <textarea id="outlineText" data-bind="outline_text" rows="10" placeholder="## باتری آیفون چقدر عمر می‌کند؟\n## چطور سلامت باتری را ببینیم\n### از تنظیمات\n### با برنامه‌های جانبی\n## سؤالات متداول\n## جمع‌بندی"></textarea>
+      <div class="actions" style="justify-content:flex-start">
+        <button class="btn" id="propose" data-needs-idle>پیشنهاد ساختار با Claude</button>
+        <button class="btn primary" id="parse" data-needs-idle>ساختن فهرست بخش‌ها از این متن</button>
+      </div>
+    </div>
+    ${P.sections.length ? `<div class="card" style="margin-top:14px">
+      <div class="row"><h3 class="grow" style="margin:0">بخش‌ها (${faNum(P.sections.length)})</h3><span class="muted" style="font-size:13px">نوع هر بخش الگوی نوشتنش را تعیین می‌کند. بودجه یعنی حدود تعداد کلمه.</span></div>
+      <table class="secs"><thead><tr><th></th><th>تیتر و توضیح</th><th>سطح</th><th>نوع</th><th>بودجه</th><th></th></tr></thead><tbody>${rows}</tbody></table>
+      <div class="actions" style="justify-content:space-between"><button class="btn" id="addSec">+ افزودن بخش</button><button class="btn primary" id="toWrite">تأیید ساختار و شروع نوشتن</button></div>
+    </div>` : ''}
+  </div>`;
+  bind($('#view'));
+  $$('[data-f]').forEach(el => el.addEventListener('input', () => {
+    const s = P.sections[+el.dataset.i], f = el.dataset.f;
+    if (f === 'level'){ s.level = +el.value; if (s.level === 0){ s.type = 'intro'; s.heading = ''; } else if (s.type === 'intro') s.type = s.level === 3 ? 'h3' : 'body'; save(); renderOutline(); return; }
+    if (f === 'type'){ s.type = el.value; if (!hasChildren(+el.dataset.i)) s.budget = BUDGETS[s.type] || 200; save(); renderOutline(); return; }
+    s[f] = f === 'budget' ? (+el.value || 0) : el.value; save();
+  }));
+  $$('[data-mv]').forEach(b => b.onclick = () => { const i = +b.dataset.mv, j = i + (+b.dataset.d); if (j < 0 || j >= P.sections.length) return; [P.sections[i], P.sections[j]] = [P.sections[j], P.sections[i]]; save(); renderOutline(); });
+  $$('[data-del]').forEach(b => b.onclick = () => { const i = +b.dataset.del; if ((P.sections[i].text || '').trim() && !confirm('این بخش متن دارد. حذف شود؟')) return; P.sections.splice(i, 1); save(); renderOutline(); });
+  const add = $('#addSec'); if (add) add.onclick = () => { P.sections.push({id: uid(), heading: 'تیتر تازه', level: 2, type: 'body', budget: 250, brief: '', text: '', history: []}); save(); renderOutline(); };
+  const tw = $('#toWrite'); if (tw) tw.onclick = () => { const first = P.sections.findIndex(s => !(s.text || '').trim()); ui.sel = first >= 0 ? first : 0; go('write'); };
+  $('#parse').onclick = parseOutline;
+  $('#propose').onclick = proposeOutline;
+  applyBusy();
+}
+function mergeSections(fresh){
+  const old = P.sections;
+  return fresh.map(s => {
+    const m = old.find(o => o.level === s.level && (o.heading || '') === (s.heading || ''));
+    return Object.assign({text: '', history: []}, s, m ? {text: m.text, history: m.history || [], lint: m.lint, status: m.status, id: m.id} : {});
+  });
+}
+async function parseOutline(){
+  const text = P.outline_text || '';
+  if (!text.trim()){ toast('اول ساختار را بنویس یا پیشنهاد بگیر.', 'err'); return; }
+  const lost = P.sections.filter(s => (s.text || '').trim()).length;
+  try {
+    const r = await api('/api/outline/parse', {text});
+    const merged = mergeSections(r.sections);
+    const kept = merged.filter(s => (s.text || '').trim()).length;
+    if (lost > kept && !confirm(`متن ${faNum(lost - kept)} بخش که تیترش عوض شده پاک می‌شود. ادامه بدهم؟`)) return;
+    P.sections = merged; save(); renderOutline();
+  } catch(e){ toast(e.message, 'err'); }
+}
+async function proposeOutline(){
+  if (settings.engine === 'manual') return manualFlow({kind: 'outline'});
+  if (P.outline_text.trim() && !confirm('متن فعلی ساختار با پیشنهاد تازه جایگزین شود؟')) return;
+  const ta = $('#outlineText'); ta.value = ''; let buf = '';
+  setBusy(true, 'Claude دارد ساختار پیشنهاد می‌دهد…');
+  try {
+    const ev = await stream('/api/outline/propose', {project: P, settings}, e => { if (e.type === 'text'){ buf += e.text; ta.value = buf; ta.scrollTop = ta.scrollHeight; } });
+    if (ev.type === 'done'){ P.outline_text = ev.text; P.sections = mergeSections(ev.sections); save(); toast('ساختار پیشنهادی آماده است. هر جا لازم است ویرایشش کن.', 'ok'); }
+  } catch(e){ toast(e.message, 'err', 9000); }
+  finally { setBusy(false); renderOutline(); }
+}
+
+/* ---------------- step 3: writing ---------------- */
+function lintHtml(l, compact){
+  if (!l) return '<p class="muted" style="font-size:13px">بعد از نوشتن، بازبین سبک اینجا نتیجه را نشان می‌دهد.</p>';
+  const c = l.counts || {}, st = l.stats || {};
+  const chips = [
+    `<span class="chip ${c.error ? 'err' : 'ok'}">${faNum(c.error || 0)} خطا</span>`,
+    `<span class="chip ${c.warn > settings.warn_threshold ? 'warn' : 'ok'}">${faNum(c.warn || 0)} هشدار</span>`,
+    `<span class="chip">${faNum(st.words ?? 0)} کلمه</span>`,
+    st.cv != null ? `<span class="chip" title="ضریب تغییرات طول جمله؛ متن انسانی معمولاً بالای ۰٫۴">تنوع طول جمله: ${faNum(st.cv)}</span>` : '',
+    st.burstiness != null ? `<span class="chip" title="شاخص انفجاری بودن طول جمله‌ها">B_n: ${faNum(st.burstiness)}</span>` : '',
+  ].join('');
+  if (compact) return `<div class="chips">${chips}</div>`;
+  return `<div class="chips">${chips}</div><details ${c.error || c.warn ? 'open' : ''}><summary class="muted" style="cursor:pointer;font-size:13px;margin-top:6px">گزارش کامل بازبین</summary><pre class="report">${esc(l.report)}</pre></details>`;
+}
+function dotClass(s, i){ if (ui.busyIdx === i) return 'busy'; return s.status || ((s.text || '').trim() ? 'done' : ''); }
+function renderWrite(){
+  if (ui.sel >= P.sections.length) ui.sel = 0;
+  const s = P.sections[ui.sel];
+  const list = P.sections.map((x, i) => `<div class="sec-item ${i === ui.sel ? 'on' : ''} ${x.level === 3 ? 'l3' : ''}" data-sel="${i}">
+      <span class="dot ${dotClass(x, i)}"></span><div class="grow">${esc(secTitle(x))}<div class="sec-meta">${TYPE_LABELS[x.type] || x.type} · ${faNum(wordCount(x.text))}/${faNum(x.budget)} کلمه</div></div></div>`).join('');
+  const done = P.sections.filter(x => (x.text || '').trim()).length;
+  $('#view').innerHTML = `<div class="write">
+    <div class="card side">
+      <div class="row" style="margin-bottom:6px"><b class="grow">بخش‌ها</b><span class="muted" style="font-size:13px">${faNum(done)} از ${faNum(P.sections.length)}</span></div>
+      <button class="btn primary" style="width:100%;margin-bottom:8px" id="writeAll" data-needs-idle>${done ? 'نوشتن بخش‌های باقی‌مانده' : 'نوشتن همه‌ی بخش‌ها'}</button>
+      ${list}
+    </div>
+    <div class="card">
+      <div class="editor-head">
+        <h3>${esc(secTitle(s))}</h3>
+        <span class="pill">${s.level === 0 ? 'بدون تیتر' : 'H' + s.level}</span>
+        <span class="pill">${TYPE_LABELS[s.type] || s.type}</span>
+        <span class="pill">بودجه: ${faNum(s.budget)} کلمه</span>
+        ${s.status === 'review' ? '<span class="pill" style="color:var(--warn)">بعد از بازنویسی هنوز خطا دارد؛ خودت نگاهش کن</span>' : ''}
+      </div>
+      <details class="brief" ${s.brief ? '' : ''}><summary>توضیح این بخش برای نویسنده ${s.brief ? '✓' : '(خالی)'}</summary>
+        <textarea id="secBrief" rows="3" placeholder="چه چیزی را باید پوشش بدهد؟ چه چیزی را رقبا نگفته‌اند؟">${esc(s.brief)}</textarea></details>
+      <div class="row" style="margin-bottom:8px">
+        <button class="btn primary" id="btnWrite" data-needs-idle>${(s.text || '').trim() ? 'از نو بنویس' : 'بنویس'}</button>
+        <button class="btn" id="btnRevise" data-needs-idle title="بازبین سبک را اجرا می‌کند و مشکل‌ها را به Claude می‌دهد تا اصلاح کند">اصلاح با گزارش بازبین</button>
+        <button class="btn" id="btnCheck" data-needs-idle title="فقط بازبینی، بدون تغییر متن">فقط بازبینی</button>
+        <span class="grow"></span>
+        <button class="btn small" id="btnUndo" ${(s.history || []).length ? '' : 'disabled'} title="برگرداندن نسخه‌ی قبلی">↶ نسخه‌ی قبل (${faNum((s.history || []).length)})</button>
+        <button class="btn small" id="btnCopySec">کپی</button>
+        <button class="btn small" id="btnPrompt" title="پرامپت این بخش را کپی کن تا جای دیگری استفاده کنی">پرامپت</button>
+      </div>
+      <textarea id="secText" placeholder="متن این بخش اینجا نوشته می‌شود. خودت هم می‌توانی ویرایشش کنی.">${esc(s.text || '')}</textarea>
+      <div class="lint" id="lintBox">${lintHtml(s.lint)}</div>
+      <div class="actions"><button class="btn" id="prevSec">→ بخش قبل</button><button class="btn" id="nextSec">بخش بعد ←</button><span class="grow"></span><button class="btn primary" id="toFinal">رفتن به خروجی نهایی</button></div>
+    </div>
+    <div class="card chat">
+      <div class="chat-head">گفت‌وگو با Claude</div>
+      <div class="chat-log" id="chatLog"></div>
+      <div class="chat-input">
+        <div class="row" style="margin-bottom:6px;font-size:13px">
+          <label style="margin:0;font-weight:400"><input type="radio" name="tgt" value="section" checked> روی همین بخش اعمال شود</label>
+          <label style="margin:0;font-weight:400"><input type="radio" name="tgt" value="article"> سؤال درباره‌ی کل مقاله</label>
+        </div>
+        <textarea id="chatIn" placeholder="مثلاً: این بخش را کوتاه‌تر کن و یک مثال از تجربه‌ی من اضافه کن"></textarea>
+        <div class="row" style="margin-top:6px"><span class="muted grow" style="font-size:12px">Ctrl+Enter برای ارسال</span><button class="btn primary" id="chatSend" data-needs-idle>ارسال</button></div>
+      </div>
+    </div>
+  </div>`;
+  renderChat();
+  $$('[data-sel]').forEach(el => el.onclick = () => { ui.sel = +el.dataset.sel; renderWrite(); });
+  $('#secText').addEventListener('input', e => { s.text = e.target.value; s.status = (s.text.trim() ? 'done' : ''); save(); });
+  $('#secBrief').addEventListener('input', e => { s.brief = e.target.value; save(); });
+  $('#btnWrite').onclick = () => { if ((s.text || '').trim() && !confirm('متن فعلی با متن تازه جایگزین شود؟ (نسخه‌ی فعلی در «نسخه‌ی قبل» می‌ماند)')) return; runSection(ui.sel, 'write'); };
+  $('#btnRevise').onclick = () => runSection(ui.sel, 'revise');
+  $('#btnCheck').onclick = () => checkSection(ui.sel);
+  $('#btnUndo').onclick = () => { const h = s.history || []; if (!h.length) return; const prev = h.pop(); s.text = prev; s.lint = null; s.status = 'done'; save(); renderWrite(); };
+  $('#btnCopySec').onclick = () => copy(s.text || '');
+  $('#btnPrompt').onclick = () => manualFlow({kind: (s.text || '').trim() ? 'revise' : 'write', index: ui.sel, promptOnly: true});
+  $('#prevSec').onclick = () => { if (ui.sel > 0){ ui.sel--; renderWrite(); } };
+  $('#nextSec').onclick = () => { if (ui.sel < P.sections.length - 1){ ui.sel++; renderWrite(); } };
+  $('#toFinal').onclick = () => go('final');
+  $('#writeAll').onclick = writeAll;
+  $('#chatSend').onclick = sendChat;
+  $('#chatIn').addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)){ e.preventDefault(); sendChat(); } });
+  applyBusy();
+}
+function renderChat(){
+  const log = $('#chatLog'); if (!log) return;
+  if (!P.chat.length){ log.innerHTML = '<div class="msg note">هر چیزی بخواهی بنویس: «این بخش را ساده‌تر کن»، «یک جدول مقایسه اضافه کن»، «کلمه کلیدی کجاها آمده؟». با گزینه‌ی اول، Claude همین بخش را عوض می‌کند.</div>'; return; }
+  log.innerHTML = P.chat.map((m, k) => `<div class="msg ${m.role}">${esc(m.text)}${m.role === 'assistant' && !m.applied ? `<div class="tools"><button class="btn small" data-cp="${k}">کپی</button></div>` : ''}</div>`).join('');
+  $$('[data-cp]', log).forEach(b => b.onclick = () => copy(P.chat[+b.dataset.cp].text));
+  log.scrollTop = log.scrollHeight;
+}
+function applyDone(i, ev, before){
+  const s = P.sections[i];
+  if ((before || '').trim() && before !== ev.text){ s.history = (s.history || []).concat([before]).slice(-8); }
+  s.text = ev.text; s.lint = ev.lint; s.status = ev.needs_review ? 'review' : 'done';
+  save();
+}
+async function runSection(i, action, instruction = '', prefix = ''){
+  if (settings.engine === 'manual') return manualFlow({kind: action === 'instruct' ? 'instruct' : action, index: i, instruction});
+  const s = P.sections[i]; const before = s.text || '';
+  if (action === 'revise' && !before.trim()){ toast('این بخش هنوز متنی ندارد.', 'err'); return {ok: false}; }
+  ui.busyIdx = i; setBusy(true, prefix + `در حال نوشتن «${secTitle(s)}»…`);
+  if (ui.step === 'write') renderWrite();
+  let buf = '';
+  const box = () => (ui.step === 'write' && ui.sel === i) ? $('#secText') : null;
+  try {
+    const ev = await stream('/api/section/run', {project: P, index: i, action, instruction, settings}, e => {
+      if (e.type === 'phase'){
+        buf = '';
+        setStatus(prefix + (e.phase === 'revising' ? `«${secTitle(s)}»: اصلاح بر اساس گزارش بازبین (دور ${faNum(e.round)})…` : e.phase === 'instruct' ? `«${secTitle(s)}»: اعمال خواسته‌ی تو…` : `در حال نوشتن «${secTitle(s)}»…`));
+      } else if (e.type === 'text'){ buf += e.text; const b = box(); if (b){ b.value = buf; b.scrollTop = b.scrollHeight; } }
+      else if (e.type === 'lint'){ const lb = (ui.step === 'write' && ui.sel === i) ? $('#lintBox') : null; if (lb) lb.innerHTML = lintHtml(e.lint, true); }
+    });
+    if (ev.type === 'cancelled'){ toast('متوقف شد.'); return {ok: false, cancelled: true}; }
+    applyDone(i, ev, before);
+    const c = ev.lint.counts;
+    if (!ui.writingAll) toast(`«${secTitle(s)}» آماده شد: ${faNum(c.error)} خطا، ${faNum(c.warn)} هشدار` + (ev.rounds ? ` (بعد از ${faNum(ev.rounds)} دور اصلاح)` : ''), c.error ? '' : 'ok');
+    return {ok: true, ev};
+  } catch(e){
+    s.status = (s.text || '').trim() ? s.status : 'error'; save();
+    toast(e.message, 'err', 12000); return {ok: false, error: e.message};
+  } finally {
+    ui.busyIdx = -1; setBusy(false);
+    if (ui.step === 'write') renderWrite();
+  }
+}
+async function checkSection(i){
+  try {
+    const r = await api('/api/section/accept', {project: P, index: i, text: P.sections[i].text || '', settings});
+    const s = P.sections[i]; s.lint = r.lint; s.text = r.text; save(); renderWrite();
+  } catch(e){ toast(e.message, 'err'); }
+}
+async function writeAll(){
+  if (settings.engine === 'manual'){ toast('در حالت دستی بخش‌ها را یکی‌یکی بنویس.', 'err'); return; }
+  ui.stopAll = false; ui.writingAll = true;
+  const todo = P.sections.map((s, i) => i).filter(i => !(P.sections[i].text || '').trim());
+  if (!todo.length){ toast('همه‌ی بخش‌ها متن دارند.'); return; }
+  try {
+    for (const [k, i] of todo.entries()){
+      if (ui.stopAll) break;
+      ui.sel = i;
+      const r = await runSection(i, 'write', '', `(${faNum(k + 1)} از ${faNum(todo.length)}) `);
+      if (!r || !r.ok) break;
+    }
+  } finally { ui.writingAll = false; }
+  if (!ui.stopAll && P.sections.every(s => (s.text || '').trim())) toast('همه‌ی بخش‌ها نوشته شد. حالا به «خروجی نهایی» برو.', 'ok', 7000);
+}
+async function sendChat(){
+  const inp = $('#chatIn'); const msg = (inp.value || '').trim(); if (!msg) return;
+  const target = ($('input[name=tgt]:checked') || {}).value || 'section';
+  const i = ui.sel;
+  if (settings.engine === 'manual'){
+    return manualFlow(target === 'section' ? {kind: 'instruct', index: i, instruction: msg} : {kind: 'chat', message: msg});
+  }
+  inp.value = '';
+  const history = P.chat.slice(-8);
+  P.chat.push({role: 'user', text: target === 'section' ? `[${secTitle(P.sections[i])}] ${msg}` : msg}); save(); renderChat();
+  if (target === 'section'){
+    const r = await runSection(i, 'instruct', msg);
+    P.chat.push({role: 'assistant', applied: true, text: r && r.ok ? `بخش «${secTitle(P.sections[i])}» عوض شد (${faNum(r.ev.lint.counts.error)} خطا، ${faNum(r.ev.lint.counts.warn)} هشدار). اگر نپسندیدی، «نسخه‌ی قبل» را بزن.` : 'انجام نشد: ' + ((r && r.error) || 'متوقف شد')});
+    save(); renderChat(); return;
+  }
+  P.chat.push({role: 'assistant', text: ''}); const m = P.chat[P.chat.length - 1]; renderChat();
+  const bubbles = () => $$('#chatLog .msg'); setBusy(true, 'Claude دارد جواب می‌دهد…');
+  try {
+    const ev = await stream('/api/chat', {project: P, message: msg, history, index: null, settings}, e => {
+      if (e.type === 'text'){ m.text += e.text; const b = bubbles(); if (b.length) b[b.length - 1].textContent = m.text; }
+    });
+    if (ev.type === 'done') m.text = ev.text; else if (ev.type === 'cancelled') m.text += ' [متوقف شد]';
+  } catch(e){ m.text = 'خطا: ' + e.message; }
+  finally { setBusy(false); save(); renderChat(); }
+}
+
+/* ---------------- step 4: final ---------------- */
+function placeholders(text){ return (text.match(/\[(نیاز به داده|تجربه‌ی نویسنده|بررسی شود)[^\]]*\]/g) || []); }
+function renderFinal(){
+  const F = P.final; const text = assemble(); const ph = placeholders(text);
+  const missing = P.sections.filter(s => !(s.text || '').trim()).length;
+  const edits = (F.edits || []).map((e, k) => `<div class="edit-row">
+      <label style="font-weight:400;margin:0"><input type="checkbox" data-ed="${k}" ${e.apply !== false && e.section >= 0 && !e.applied ? 'checked' : ''} ${e.section < 0 || e.applied ? 'disabled' : ''}>
+      ${e.applied ? '<b style="color:var(--ok)">اعمال شد</b> · ' : ''}${e.section < 0 ? '<b style="color:var(--err)">متن پیدا نشد</b> · ' : ''}${esc(e.reason)}</label>
+      <div><del>${esc(e.find)}</del></div><div><ins>${esc(e.replace)}</ins></div></div>`).join('');
+  $('#view').innerHTML = `<div class="narrow" style="max-width:1100px">
+    <div class="card">
+      <h2 class="step-title">خروجی نهایی</h2>
+      <p class="step-lead">${missing ? `<b style="color:var(--warn)">${faNum(missing)} بخش هنوز متن ندارد.</b> ` : ''}${ph.length ? `<b style="color:var(--warn)">${faNum(ph.length)} جای خالی</b> (زردها) باید با داده یا تجربه‌ی واقعی پر شود. ` : 'جای خالی‌ای در متن نیست. '}${faNum(wordCount(text))} کلمه.</p>
+      <div class="row">
+        <button class="btn primary" id="btnReview" data-needs-idle>بازبینی نهایی کل مقاله</button>
+        <button class="btn" id="btnMeta" data-needs-idle>عنوان سئو و توضیحات متا</button>
+        <button class="btn" id="btnArtLint" data-needs-idle>بازبین سبک کل مقاله</button>
+        <span class="grow"></span>
+        <button class="btn" id="dlMd">دانلود Markdown</button>
+        <button class="btn" id="dlHtml">دانلود HTML</button>
+        <button class="btn" id="cpAll">کپی کل متن</button>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <div class="grid2">
+        <div class="full"><label>عنوان سئو (title) <span class="muted" id="tLen"></span></label><input type="text" data-bind="final.title"></div>
+        <div class="full"><label>توضیحات متا <span class="muted" id="dLen"></span></label><textarea data-bind="final.description" rows="2"></textarea></div>
+      </div>
+    </div>
+    ${(F.edits || []).length ? `<div class="card" style="margin-top:14px"><div class="row"><h3 class="grow" style="margin:0">ویرایش‌های پیشنهادی بازبینی نهایی (${faNum(F.edits.length)})</h3><button class="btn primary" id="applyEdits">اعمال انتخاب‌شده‌ها</button></div>${edits}</div>` : (F.reviewed ? '<div class="card" style="margin-top:14px">بازبینی نهایی ویرایشی پیشنهاد نکرد.</div>' : '')}
+    ${F.lint ? `<div class="card" style="margin-top:14px"><h3 style="margin-top:0">بازبین سبک کل مقاله</h3>${lintHtml(F.lint)}</div>` : ''}
+    <div class="card preview" style="margin-top:14px" dir="${P.article.language === 'en' ? 'ltr' : 'rtl'}">${md2html(text)}</div>
+  </div>`;
+  bind($('#view'));
+  const lens = () => { $('#tLen').textContent = `(${faNum((F.title || '').length)} نویسه)`; $('#dLen').textContent = `(${faNum((F.description || '').length)} نویسه)`; };
+  lens(); $$('[data-bind^="final."]').forEach(el => el.addEventListener('input', lens));
+  $('#btnReview').onclick = finalReview;
+  $('#btnMeta').onclick = makeMeta;
+  $('#btnArtLint').onclick = async () => { try { F.lint = await api('/api/article/lint', {project: P}); save(); renderFinal(); } catch(e){ toast(e.message, 'err'); } };
+  $('#dlMd').onclick = () => download(slug() + '.md', text, 'text/markdown');
+  $('#dlHtml').onclick = () => download(slug() + '.html', htmlDoc(text), 'text/html');
+  $('#cpAll').onclick = () => copy(text);
+  const ap = $('#applyEdits'); if (ap) ap.onclick = applyEdits;
+  $$('[data-ed]').forEach(cb => cb.onchange = () => { F.edits[+cb.dataset.ed].apply = cb.checked; save(); });
+  applyBusy();
+}
+function htmlDoc(text){
+  const lang = P.article.language === 'en' ? 'en' : 'fa', dir = lang === 'en' ? 'ltr' : 'rtl';
+  return `<!DOCTYPE html>\n<html lang="${lang}" dir="${dir}">\n<head>\n<meta charset="utf-8">\n<title>${esc(P.final.title || P.article.topic)}</title>\n<meta name="description" content="${esc(P.final.description || '')}">\n</head>\n<body>\n${md2html(text)}\n</body>\n</html>\n`;
+}
+async function finalReview(){
+  if (settings.engine === 'manual') return manualFlow({kind: 'review'});
+  setBusy(true, 'بازبینی نهایی: Claude کل مقاله را سه بار می‌خواند…');
+  try {
+    const ev = await stream('/api/review', {project: P, settings}, () => {});
+    if (ev.type === 'done'){ P.final.edits = ev.edits; P.final.reviewed = true; save(); toast(`${faNum(ev.edits.length)} ویرایش پیشنهاد شد.`, 'ok'); }
+  } catch(e){ toast(e.message, 'err', 10000); }
+  finally { setBusy(false); renderFinal(); }
+}
+async function makeMeta(){
+  if (settings.engine === 'manual') return manualFlow({kind: 'meta'});
+  setBusy(true, 'در حال نوشتن عنوان و توضیحات متا…');
+  try {
+    const ev = await stream('/api/meta', {project: P, settings}, () => {});
+    if (ev.type === 'done'){ P.final.title = ev.title || P.final.title; P.final.description = ev.description || P.final.description; save(); }
+  } catch(e){ toast(e.message, 'err', 10000); }
+  finally { setBusy(false); renderFinal(); }
+}
+function applyEdits(){
+  let n = 0;
+  P.final.edits.forEach(e => {
+    if (e.applied || e.apply === false || e.section < 0) return;
+    const s = P.sections[e.section]; if (!s || !(s.text || '').includes(e.find)) return;
+    s.history = (s.history || []).concat([s.text]).slice(-8);
+    s.text = s.text.replace(e.find, () => e.replace); e.applied = true; n++;
+  });
+  save(); renderFinal(); toast(`${faNum(n)} ویرایش اعمال شد.`, 'ok');
+}
+
+/* ---------------- manual mode and prompt copy ---------------- */
+async function manualFlow(o){
+  let pr;
+  try { pr = await api('/api/prompt', {project: P, kind: o.kind, index: o.index || 0, instruction: o.instruction || '', message: o.message || '', history: P.chat.slice(-8)}); }
+  catch(e){ toast(e.message, 'err'); return; }
+  const both = pr.system + '\n\n---\n\n' + pr.user;
+  modal(`<h3>${o.promptOnly ? 'پرامپت این بخش' : 'نوشتن دستی با سایت Claude'}</h3>
+    <p class="muted" style="margin-top:0">${o.promptOnly ? 'این همان چیزی است که برنامه برای Claude می‌فرستد.' : 'متن را کپی کن و در یک گفت‌وگوی تازه در claude.ai بفرست (نسخه‌ی رایگان هم کافی است). بعد جواب را پایین بچسبان.'} اگر پرامپت اصلی را قبلاً در همان گفت‌وگو فرستاده‌ای، «فقط دستور» کافی است.</p>
+    <div class="row"><button class="btn primary" id="cpBoth">کپی پرامپت اصلی + دستور</button><button class="btn" id="cpUser">کپی فقط دستور</button><button class="btn" id="cpSys">کپی فقط پرامپت اصلی</button></div>
+    <details style="margin:10px 0"><summary class="muted" style="cursor:pointer">دیدن دستور</summary><pre class="report">${esc(pr.user)}</pre></details>
+    ${o.promptOnly ? '' : `<label>جواب Claude را اینجا بچسبان</label><textarea id="pasteIn" rows="10"></textarea>`}
+    <div class="actions">${o.promptOnly ? '' : '<button class="btn primary" id="accept">ثبت جواب</button>'}<button class="btn" id="mClose">بستن</button></div>`, m => {
+    $('#cpBoth', m).onclick = () => copy(both); $('#cpUser', m).onclick = () => copy(pr.user); $('#cpSys', m).onclick = () => copy(pr.system);
+    $('#mClose', m).onclick = closeModal;
+    const acc = $('#accept', m); if (acc) acc.onclick = () => acceptManual(o, $('#pasteIn', m).value);
+  });
+}
+async function acceptManual(o, text){
+  if (!text.trim()){ toast('جواب خالی است.', 'err'); return; }
+  try {
+    if (['write', 'revise', 'instruct'].includes(o.kind)){
+      const before = P.sections[o.index].text || '';
+      const r = await api('/api/section/accept', {project: P, index: o.index, text, settings});
+      applyDone(o.index, {text: r.text, lint: r.lint, needs_review: r.needs_review}, before);
+      if (o.kind === 'instruct') P.chat.push({role: 'user', text: `[${secTitle(P.sections[o.index])}] ${o.instruction}`}, {role: 'assistant', applied: true, text: 'جواب ثبت شد.'});
+      if (r.needs_revision) toast('بازبین چند مشکل پیدا کرد. با دکمه‌ی «پرامپت» دستور بازنویسی را بگیر.', '', 7000);
+    } else if (o.kind === 'outline'){
+      const r = await api('/api/parse', {project: P, kind: 'outline', text}); P.outline_text = text.trim(); P.sections = mergeSections(r.sections);
+    } else if (o.kind === 'review'){
+      const r = await api('/api/parse', {project: P, kind: 'review', text}); P.final.edits = r.edits; P.final.reviewed = true;
+    } else if (o.kind === 'meta'){
+      const r = await api('/api/parse', {project: P, kind: 'meta', text}); P.final.title = r.title || P.final.title; P.final.description = r.description || P.final.description;
+    } else if (o.kind === 'chat'){
+      P.chat.push({role: 'user', text: o.message}, {role: 'assistant', text: text.trim()});
+    }
+    save(); closeModal(); render();
+  } catch(e){ toast(e.message, 'err'); }
+}
+
+/* ---------------- settings ---------------- */
+function openSettings(){
+  const cc = (ui.engines && ui.engines.claude_code) || {}; const apiInfo = (ui.engines && ui.engines.api) || {};
+  const sel = (name, opts) => `<select data-set="${name}">${opts.map(([v, t]) => `<option value="${v}" ${String(settings[name]) === String(v) ? 'selected' : ''}>${t}</option>`).join('')}</select>`;
+  const ccLine = !ui.engines ? 'در حال بررسی…' : !cc.found ? '<b style="color:var(--err)">پیدا نشد.</b> Claude Code را نصب کن (code.claude.com/docs)، یک بار در ترمینال <span class="mono">claude</span> را اجرا کن و وارد حساب Claude خودت شو.'
+    : `پیدا شد: <span class="mono">${esc(cc.path)}</span> ${esc(cc.version || '')}<br>` + (cc.logged_in === false ? '<b style="color:var(--err)">وارد حساب نشده.</b> در ترمینال <span class="mono">claude</span> را اجرا کن و <span class="mono">/login</span> بزن.' : cc.paid_auth ? '<b style="color:var(--warn)">با کلید API وارد شده و پولی حساب می‌شود.</b> برای استفاده از اشتراک، در Claude Code با حساب claude.ai وارد شو.' : 'وارد حساب شده است ✓');
+  modal(`<h3>تنظیمات</h3>
+    <fieldset><legend>موتور نوشتن</legend>
+      <label class="opt ${settings.engine === 'claude_code' ? 'on' : ''}"><input type="radio" name="eng" value="claude_code" ${settings.engine === 'claude_code' ? 'checked' : ''}><div><b>Claude Code با اشتراک خودم</b> (پیشنهادی)<div class="hint">از Claude Code نصب‌شده روی همین کامپیوتر استفاده می‌کند. از سهمیه‌ی اشتراکت کم می‌شود و هزینه‌ی جدا ندارد.</div></div></label>
+      <label class="opt ${settings.engine === 'manual' ? 'on' : ''}"><input type="radio" name="eng" value="manual" ${settings.engine === 'manual' ? 'checked' : ''}><div><b>دستی</b> (کاملاً رایگان)<div class="hint">برنامه پرامپت را آماده می‌کند، تو در claude.ai می‌فرستی و جواب را می‌چسبانی. بازبین سبک کار می‌کند.</div></div></label>
+      <label class="opt ${settings.engine === 'api' ? 'on' : ''}"><input type="radio" name="eng" value="api" ${settings.engine === 'api' ? 'checked' : ''}><div><b>کلید API</b> (پولی)<div class="hint">برای کسی که حساب Claude Console و اعتبار دارد.</div></div></label>
+    </fieldset>
+    <fieldset id="fsCC"><legend>Claude Code</legend>
+      <p style="margin-top:0;font-size:14px">${ccLine}</p>
+      <div class="grid2">
+        <div class="full"><label>مسیر Claude Code (فقط اگر پیدا نشد)</label><input type="text" class="ltr" dir="ltr" data-set="cc_path" value="${esc(settings.cc_path)}" placeholder="مثلاً C:\\Users\\you\\.local\\bin\\claude.exe"></div>
+        <div><label>مدل</label>${sel('cc_model', [['', 'پیش‌فرض Claude Code'], ['opus', 'Opus (بهترین کیفیت)'], ['sonnet', 'Sonnet (سریع‌تر، مصرف کمتر)']])}</div>
+        <div><label>میزان فکر کردن</label>${sel('cc_effort', [['', 'پیش‌فرض'], ['low', 'کم'], ['medium', 'متوسط'], ['high', 'زیاد']])}</div>
+        <div class="full"><label style="font-weight:400"><input type="checkbox" data-set="block_overage" ${settings.block_overage ? 'checked' : ''}> اگر سهمیه تمام شد و اعتبار اضافه‌ی پولی شروع شد، کار را متوقف کن</label></div>
+      </div>
+    </fieldset>
+    <fieldset id="fsAPI"><legend>کلید API</legend>
+      <p style="margin-top:0;font-size:14px">${apiInfo.sdk ? 'بسته‌ی anthropic نصب است ✓' : '<b style="color:var(--err)">بسته‌ی anthropic نصب نیست.</b> در ترمینال: <span class="mono">pip install anthropic</span>'} ${apiInfo.key_set ? '· کلید تنظیم شده ✓' : ''}</p>
+      <div class="grid2">
+        <div class="full"><label>کلید API</label><div class="row"><input type="password" id="apiKey" dir="ltr" class="grow ltr" style="width:auto" placeholder="sk-ant-…" autocomplete="off"><label style="font-weight:400;margin:0"><input type="checkbox" id="apiRemember"> به خاطر بسپار</label><button class="btn" id="saveKey">ثبت کلید</button></div>
+          <p class="hint">کلید فقط روی همین کامپیوتر می‌ماند. کلید را از platform.claude.com/settings/keys بگیر.</p></div>
+        <div><label>مدل</label>${sel('api_model', [['claude-opus-5-5', 'Opus 5.5 (پیش‌فرض)'], ['claude-sonnet-5-5', 'Sonnet 5.5 (ارزان‌تر)'], ['claude-fable-5-2', 'Fable 5.2 (قوی‌ترین، گران‌تر)']])}</div>
+        <div><label>میزان فکر کردن</label>${sel('api_effort', [['', 'پیش‌فرض مدل'], ['low', 'کم'], ['medium', 'متوسط'], ['high', 'زیاد']])}</div>
+      </div>
+    </fieldset>
+    <fieldset><legend>بازنویسی خودکار</legend>
+      <div class="grid2">
+        <div><label>حداکثر دور اصلاح بعد از نوشتن</label>${sel('revise_rounds', [[0, 'خاموش'], [1, 'یک دور'], [2, 'دو دور (پیشنهادی)']])}</div>
+        <div><label>اصلاح وقتی هشدارها بیشتر از</label><input type="number" min="0" max="20" data-set="warn_threshold" value="${settings.warn_threshold}"></div>
+      </div>
+      <p class="hint">بعد از هر بخش، بازبین سبک اجرا می‌شود. اگر خطا داشت یا هشدارها از این عدد بیشتر بود، متن برای اصلاح به Claude برمی‌گردد. دور سوم معمولاً متن را صاف‌تر می‌کند، نه بهتر.</p>
+    </fieldset>
+    <div class="actions"><button class="btn" id="testEngine">تست اتصال</button><span class="grow"></span><button class="btn primary" id="sClose">بستن</button></div>`, m => {
+    const showFs = () => { $('#fsCC', m).style.display = settings.engine === 'claude_code' ? '' : 'none'; $('#fsAPI', m).style.display = settings.engine === 'api' ? '' : 'none'; $$('.opt', m).forEach(o => o.classList.toggle('on', $('input', o).checked)); };
+    showFs();
+    $$('input[name=eng]', m).forEach(r => r.onchange = () => { settings.engine = r.value; saveSettings(); showFs(); });
+    $$('[data-set]', m).forEach(el => el.addEventListener('change', () => {
+      const k = el.dataset.set; settings[k] = el.type === 'checkbox' ? el.checked : (el.type === 'number' || k === 'revise_rounds') ? +el.value : el.value;
+      saveSettings(); if (k === 'cc_path') refreshEngines();
+    }));
+    $('#saveKey', m).onclick = async () => { try { const r = await api('/api/key', {key: $('#apiKey', m).value, remember: $('#apiRemember', m).checked}); $('#apiKey', m).value = ''; toast(r.key_set ? 'کلید ثبت شد.' : 'کلید پاک شد.', 'ok'); refreshEngines(); } catch(e){ toast(e.message, 'err'); } };
+    $('#testEngine', m).onclick = async () => {
+      const b = $('#testEngine', m); b.disabled = true; b.textContent = 'در حال تست…';
+      try { const r = await api('/api/engine/test', {settings}); if (r.rate){ ui.usage = r.rate; renderBadges(); } toast('اتصال درست است. جواب: ' + r.text, 'ok', 6000); }
+      catch(e){ toast(e.message, 'err', 12000); }
+      finally { b.disabled = false; b.textContent = 'تست اتصال'; }
+    };
+    $('#sClose', m).onclick = closeModal;
+  });
+}
+async function refreshEngines(){
+  try { const r = await api('/api/status', {settings}); ui.engines = r.engines; renderBadges(); }
+  catch(e){ /* the badge keeps its last state */ }
+}
+
+/* ---------------- free lint ---------------- */
+function openLint(){
+  modal(`<h3>بازبین سبک برای هر متنی</h3>
+    <textarea id="lt" rows="10" placeholder="متن Markdown را اینجا بچسبان"></textarea>
+    <div class="grid2" style="margin-top:8px">
+      <div><label>نوع بخش</label><select id="lty">${typeOptions('body')}<option value="article">کل مقاله</option></select></div>
+      <div><label>کلمه کلیدی</label><input type="text" id="lkw"></div>
+    </div>
+    <div class="actions"><button class="btn primary" id="lgo">بازبینی</button><button class="btn" id="lclose">بستن</button></div>
+    <div id="lout"></div>`, m => {
+    $('#lgo', m).onclick = async () => { try { const r = await api('/api/lint', {text: $('#lt', m).value, type: $('#lty', m).value, keyword: $('#lkw', m).value}); $('#lout', m).innerHTML = lintHtml(r); } catch(e){ toast(e.message, 'err'); } };
+    $('#lclose', m).onclick = closeModal;
+  });
+}
+
+/* ---------------- menu and startup ---------------- */
+function validProject(x){ return x && typeof x === 'object' && x.article && Array.isArray(x.sections); }
+function normalizeProject(x){
+  const base = newProject();
+  const out = Object.assign(base, x); out.article = Object.assign(newProject().article, x.article || {});
+  out.final = Object.assign(newProject().final, x.final || {}); out.chat = Array.isArray(x.chat) ? x.chat : [];
+  out.sections = (x.sections || []).map(s => Object.assign({id: uid(), heading: '', level: 2, type: 'body', budget: 200, brief: '', text: '', history: []}, s));
+  return out;
+}
+async function menuAction(act){
+  $('#menu').classList.remove('open');
+  if (act === 'new'){
+    if (!confirm('مقاله‌ی فعلی بایگانی می‌شود و یک مقاله‌ی خالی شروع می‌شود. ادامه بدهم؟')) return;
+    try { if ((P.article.topic || '').trim()) await api('/api/archive', {project: P}); } catch(e){}
+    P = newProject(); ui.sel = 0; save(); go('info');
+  } else if (act === 'export'){ download(slug() + '.samin.json', JSON.stringify(P, null, 1), 'application/json'); }
+  else if (act === 'import'){ $('#fileIn').click(); }
+  else if (act === 'lint'){ openLint(); }
+  else if (act === 'quit'){
+    if (ui.busy && !confirm('کاری در حال انجام است. خارج شوم؟')) return;
+    clearTimeout(saveTimer); try { await api('/api/save', {project: P}); await api('/api/shutdown', {}); } catch(e){}
+    ui.gone = true; $('#gone').innerHTML = '<div><h2>برنامه بسته شد</h2><p class="muted">می‌توانی این پنجره را ببندی.</p></div>'; $('#gone').classList.add('on');
+    setTimeout(() => window.close(), 400);
+  }
+}
+$('#btnMenu').onclick = e => { e.stopPropagation(); $('#menu').classList.toggle('open'); };
+document.addEventListener('click', () => $('#menu').classList.remove('open'));
+$$('.menu-list button').forEach(b => b.onclick = e => { e.stopPropagation(); menuAction(b.dataset.act); });
+$('#btnSettings').onclick = openSettings;
+$('#engineBadge').onclick = openSettings;
+$('#btnStop').onclick = async () => { ui.stopAll = true; if (ui.ctrl) ui.ctrl.abort(); try { await api('/api/cancel', {}); } catch(e){} };
+$('#fileIn').onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  const rd = new FileReader();
+  rd.onload = () => { try { const x = JSON.parse(rd.result); if (!validProject(x)) throw new Error(); P = normalizeProject(x); save(); go('info'); toast('پروژه باز شد.', 'ok'); } catch(err){ toast('این فایل پروژه‌ی معتبری نیست.', 'err'); } };
+  rd.readAsText(f, 'utf-8'); e.target.value = '';
+};
+window.addEventListener('beforeunload', () => { try { localStorage.setItem('samin.project', JSON.stringify(P)); } catch(e){} });
+
+(async function start(){
+  let loaded = null;
+  try { const r = await api('/api/load', {}); if (validProject(r.project)) loaded = r.project; } catch(e){}
+  if (!loaded){ try { const x = JSON.parse(localStorage.getItem('samin.project') || 'null'); if (validProject(x)) loaded = x; } catch(e){} }
+  if (loaded) P = normalizeProject(loaded);
+  if (!['info', 'outline', 'write', 'final'].includes(ui.step)) ui.step = 'info';
+  if (ui.step !== 'info' && !(P.article.topic || '').trim()) ui.step = 'info';
+  if ((ui.step === 'write' || ui.step === 'final') && !P.sections.length) ui.step = 'outline';
+  render();
+  refreshEngines();
+  setInterval(() => api('/api/heartbeat', {}).catch(() => {}), 20000);
+  api('/api/heartbeat', {}).catch(() => {});
+})();
+</script>
+</body>
+</html>
