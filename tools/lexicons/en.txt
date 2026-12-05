@@ -1,0 +1,194 @@
+# واژه‌نامه‌ی نشانه‌های متن کلیشه‌ای و ماشینی، انگلیسی
+# =====================================================================
+# قالب این فایل همان قالب fa.txt است (توضیح کامل بالای آن فایل).
+# فهرست از پژوهش‌های ۲۰۲۴ تا ۲۰۲۶ آمده (Kobak و همکاران، Juzek و Ward،
+# GPTZero، Pangram، گزارش‌های Economist و Wikipedia: Signs of AI writing).
+# نشانه‌ها با مدل و زمان عوض می‌شوند: «delve» در ۲۰۲۶ کم شد و «significant» و
+# «increasingly» جایش را گرفتند. هر چند ماه با خروجی‌های واقعی ایجنت مرورش کنید.
+# پیشنهادها انگلیسی‌اند چون متن انگلیسی است.
+# =====================================================================
+
+[ai_vocab error]
+re:\bdelv(e|es|ed|ing)\b => use a plain verb (look at, cover, check) or cut
+re:\btapestr(y|ies)\b => cut the metaphor; name the actual parts
+re:\btestament to\b => say what it proves
+re:\bpivotal\b => say why it matters, concretely
+re:\bcrucial(ly)?\b => say what breaks without it
+re:\bvibrant\b => use a concrete detail
+re:\bmeticulous(ly)?\b => show the care with a detail
+re:\bcommendabl(e|y)\b => cut, or show why
+re:\bshowcas(e|es|ed|ing)\b => show, has, includes
+re:\bunderscor(e|es|ed|ing)\b => state the point directly
+re:\bfoster(s|ed|ing)?\b => say what actually happens
+re:\bgarner(s|ed|ing)?\b => get, win
+re:\bbolster(s|ed|ing)?\b => say how it strengthens
+re:\bunleash(es|ed|ing)?\b => cut
+re:\bempower(s|ed|ing|ment)?\b => say what the reader can now do
+re:\bembark(s|ed|ing)?\b => start
+re:\bseamless(ly)?\b => say what works without friction
+re:\bholistic(ally)?\b => be specific
+re:\bmultifaceted\b => name the facets
+re:\bparamount\b => say why it matters
+re:\bbeacons?\b => cut the metaphor
+re:\bsymphon(y|ies)\b => cut the metaphor
+re:\bgame[- ]?chang(er|ers|ing)\b => say what changes
+re:\bcutting[- ]edge\b => say what is new
+re:\bever[- ](evolving|changing)\b => cut
+re:\bcamaraderie\b => be specific
+re:\btransformative\b => say what changes
+re:\brevolutioni[sz](e|es|ed|ing)\b => say what changes
+re:\bdemystif(y|ies|ied|ying)\b => explain
+re:\bplethora\b => many, or a number
+re:\bin the realm of\b => in
+re:\bnavigat(e|es|ed|ing) (the )?(complexities|landscape|world|challenges|intricacies)\b => cut the metaphor
+re:\bunlock(s|ed|ing)? (the )?(power|potential|secrets?|full potential)\b => say what the reader gets
+
+[ai_vocab_soft warn]
+re:\bintricat(e|ely|acies)\b => complex, detailed, or show it
+re:\b(landscape|realm)s?\b => if metaphorical, cut
+re:\bjourney\b => if metaphorical, cut
+re:\bleverag(e|es|ed|ing)\b => use
+re:\bharness(es|ed|ing)?\b => use
+re:\belevat(e|es|ed|ing)\b => say how it improves
+re:\brobust(ly|ness)?\b => say what it withstands
+re:\bstreamlin(e|es|ed|ing)\b => say which step disappears
+re:\bnuanced?\b => show the nuance
+re:\bcomprehensive(ly)?\b => say what it covers
+re:\bparadigms?\b => cut
+re:\bquietly\b => cut the editorial adverb
+re:\b(serves|served|serving|stands|stood) as\b => is
+re:\bboast(s|ed|ing)?\b => has
+re:\binvaluable\b => say what it saves
+re:\bresonat(e|es|ed|ing)\b => say how readers react
+re:\bmyriad\b => many, or a number
+re:\butili[sz](e|es|ed|ing|ation)\b => use
+re:\bvital\b => say what breaks without it
+re:\bkey takeaways?\b => cut the label
+re:\bdive deep(er)?\b => cut
+
+[overused warn max=1]
+re:\bsignificant(ly)?\b => give the number, or use a plainer word
+re:\bincreasingly\b => give the trend with a number or a date
+re:\bnotably\b => cut
+re:\bessential(ly)?\b => say why
+re:\bimportantly\b => cut
+re:\bensur(e|es|ed|ing)\b => make sure, or say how
+re:\bfacilitat(e|es|ed|ing)\b => help, let
+
+[opener error]
+re:\bin today'?s (fast[- ]paced |digital |modern |ever[- ]changing |competitive |busy )?(world|landscape|age|era|market|climate)\b => go straight to the answer
+re:\bin (the|an|this) (ever[- ]evolving|ever[- ]changing|fast[- ]paced|rapidly evolving|rapidly changing|digital) (world|landscape|age|era)\b => go straight to the answer
+re:\bhave you ever (wondered|thought|asked yourself)\b => describe a concrete situation
+re:\b(picture|imagine) this\b => describe the situation directly
+re:\bas we all know\b => cut
+
+[announce error]
+re:\bin this (article|post|guide|blog post|piece|section)[, ]+(we|i|you)('ll| will| are going to| can)\b => say what the reader will be able to do
+!warn re:\bin this (article|post|guide|blog post|piece)\b => cut the self-reference if it adds nothing
+re:\b(we|i)('ll| will| are going to) (explore|discuss|cover|look at|dive into|delve into|walk you through|break down|unpack)\b => just do it
+re:\blet'?s (explore|dive|take a (closer |deeper )?look|delve|unpack|break (it|this) down|get started)\b => cut
+re:\bwithout further ado\b => cut
+re:\bread on to (learn|find out|discover)\b => cut
+re:\bstay tuned\b => cut
+
+[importance error]
+re:\bit'?s (important|worth|crucial|essential|vital|key) (to note|noting|to remember|to mention|mentioning|to understand|to keep in mind)\b => cut; state the point
+re:\bit is (important|worth|crucial|essential|vital|key) (to note|noting|to remember|to mention|mentioning|to understand|to keep in mind)\b => cut; state the point
+re:\bplays? an? (crucial|vital|key|pivotal|important|significant|central|critical) role\b => say what it does
+re:\bpave(s|d)? the way\b => say what it enables
+re:\b(a|an) (crucial|vital|key|pivotal|essential|critical) (component|aspect|element|factor|part) of\b => say why
+!warn re:\bwhen it comes to\b => cut; start with the subject
+
+[closing error]
+re:^(in conclusion|in summary|to sum up|to summari[sz]e|all in all|in a nutshell|at the end of the day)\b => make the last point directly
+!warn re:^(ultimately|overall)\b => make the last point directly
+re:\b(i|we) hope (this|you)\b => cut
+re:\bhope (this|that) (helps|was helpful)\b => cut
+re:\bhappy (coding|writing|shopping|reading|learning|baking|gardening)\b => cut
+
+[hype error]
+re:\bthe ultimate guide\b => make a specific promise
+re:\beverything you need to know\b => make a specific promise
+re:\blook no further\b => cut
+re:\b(the )?(power|beauty|magic) of\b => say what it does
+re:\b(revolutionary|groundbreaking|game[- ]changing|mind[- ]blowing|world[- ]class|best[- ]in[- ]class|state[- ]of[- ]the[- ]art)\b => replace with a fact
+
+[false_balance error]
+re:\bwhether you'?re an? .{1,40}? or an?\b => write for one reader
+re:\bfrom (beginners|novices|newbies|first[- ]timers) to (experts|pros|professionals|seasoned)\b => false range; only if you really cover both ends
+re:\bfrom small businesses to (large )?(enterprises|corporations|companies)\b => false range
+re:\b(each|both) (has|have) (its|their) (own )?(pros and cons|advantages and disadvantages|strengths and weaknesses)\b => give a verdict
+re:\bthe (right|best) choice depends on your (needs|goals|situation|budget)\b => say which need, and give a decision rule
+re:\bthere'?s no one[- ]size[- ]fits[- ]all\b => give a decision rule
+
+[tail error]
+re:,\s(highlighting|underscoring|emphasi[sz]ing|showcasing|reflecting|demonstrating|ensuring|contributing to|paving|signal{1,2}ing|illustrating|reinforcing|solidifying|fostering|cementing|marking|underlining)\b => split it into a separate, concrete sentence
+!warn re:,\s(making it|allowing|enabling|providing|offering|creating|leading to|resulting in)\b => if it is a tacked-on analysis, split it
+
+[vague error skip=source]
+re:\b(experts|researchers|scientists|studies|research|many people|some people|critics|observers|analysts|industry experts|industry leaders|industry reports)\b( \w+){0,3} (say|says|suggest|suggests|believe|agree|argue|show|shows|indicate|indicates|have shown|has shown|found|recommend)\b => name the source and year, or explain the mechanism
+re:\b(it is|it'?s) (widely|generally|commonly) (believed|accepted|known|agreed|recogni[sz]ed)\b => name who, or cut
+re:\baccording to (experts|studies|research|statistics|surveys)\b => name the source and year
+re:\bsome (say|argue|believe|claim)\b => name who, or cut
+
+[neg_parallel warn cap=1]
+re:\bnot (just|only|merely|simply) [^.?!]{1,80}?,? but( also)?\b => negative parallelism; max once per article
+re:\b(isn'?t|is not|aren'?t|are not|wasn'?t|was not) (just|only|merely|simply|about) [^.?!]{1,40}?[,;:—–-] ?(it'?s|they'?re|but|it is|they are)\b => negative parallelism; max once per article
+re:\bit'?s not (about|that|just) [^.?!]{1,60}?[,;—–-] ?it'?s\b => negative parallelism; max once per article
+re:\bmore than just\b => negative parallelism; max once per article
+re:\bnot because [^.?!]{1,60}?, but because\b => negative parallelism; max once per article
+
+[sentence_start error]
+re:^(moreover|furthermore|additionally)\b => cut the connector; let the logic carry the link
+
+[heading warn scope=heading]
+re:^(conclusion|final thoughts|summary|introduction|wrapping up|the bottom line|key takeaways|overview)$ => make the heading specific
+re:: (everything|a complete|the ultimate|a comprehensive)\b => make the heading specific
+
+# ---------------------------------------------------------------------
+# Special categories
+# ---------------------------------------------------------------------
+[connectors]
+moreover
+furthermore
+additionally
+in addition
+also
+however
+therefore
+thus
+hence
+consequently
+as a result
+indeed
+in fact
+notably
+importantly
+on the other hand
+that said
+ultimately
+overall
+similarly
+likewise
+besides
+
+[wrapup]
+overall
+ultimately
+in short
+in the end
+all in all
+therefore
+thus
+in summary
+in conclusion
+to sum up
+the bottom line
+as a result
+this means
+
+[first_person]
+re:\b(i|we) (tested|tried|found|noticed|ran|measured|reviewed|used|saw|compared|benchmarked)\b
+re:\bin (my|our) (experience|testing|tests|projects|work|lab)\b
+re:\b(my|our) (clients?|customers|team) (and i|have|had|found|saw|reported)\b
+re:\bwhen i (was|worked|tested|tried)\b
